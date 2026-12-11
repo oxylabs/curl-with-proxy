@@ -15,14 +15,19 @@
 - [What you need to connect to a proxy](#what-you-need-to-connect-to-a-proxy)
 - [Command line argument to set proxy in cURL](#command-line-argument-to-set-proxy-in-curl)
 - [Using environment variables](#using-environment-variables)
-- [Configure cURL to always use proxy](#configure-curl-to-always-use-proxy)
+- [Configure cURL to always use a proxy](#configure-curl-to-always-use-a-proxy)
 - [Ignore or override proxy for one request](#ignore-or-override-proxy-for-one-request)
 - [Bonus tip – turning proxies off and on quickly](#bonus-tip--turning-proxies-off-and-on-quickly)
 - [cURL socks proxy](#curl-socks-proxy)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 This step-by-step guide will explain how to use cURL or, simply, curl with proxy servers. It covers all the aspects, beginning from installation to explaining various options to set the proxy.
 
-For a detailed explanation, see our [blog post](https://oxy.yt/ArRn).
+For a detailed explanation, see our [blog post](https://oxylabs.io/blog/curl-with-proxy?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877).
 
 ## What is cURL?
 
@@ -194,4 +199,55 @@ If the proxy server is using the SOCKS protocol, the syntax remains the same:
 curl -x "socks5://user:pwd@127.0.0.1:1234" "http://httpbin.org/ip"
 ```
 
-If you want to learn more about using cURL with proxy, see our [blog post](https://oxy.yt/ArRn).
+If you want to learn more about using cURL with proxy, see our [blog post](https://oxylabs.io/blog/curl-with-proxy?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| One-off requests | A proxy set for a single command with `-x`, without touching any configuration |
+| Shell-wide defaults | `http_proxy` and `https_proxy` environment variables, and what reads them |
+| Permanent configuration | A `.curlrc` entry, so every curl command uses the proxy by default |
+| Selective exceptions | Overriding or ignoring the proxy for one request when a default is set |
+| Quick toggling | Shell functions that turn the proxy on and off between commands |
+| SOCKS proxies | The same syntax against a SOCKS5 endpoint rather than HTTP |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What is the difference between `-x` and the `http_proxy` variable?
+
+`-x` applies to that one command. `http_proxy` and `https_proxy` are read by curl — and by many other tools — for every command in that shell. Use the flag for a one-off, the variables for a session, and `.curlrc` for a permanent default.
+
+### How do I send a username and password?
+
+Either inside the proxy URL (`-x "http://user:pass@host:port"`) or with `-U user:pass`. The second keeps credentials out of your shell history if the URL is in a variable.
+
+### Does `-x` work for HTTPS targets?
+
+Yes. curl issues a `CONNECT` to the proxy and tunnels the TLS session through it, so the proxy forwards encrypted traffic without terminating it.
+
+### How do I confirm the proxy is actually being used?
+
+Request an address-echo endpoint such as `http://httpbin.org/ip` and compare the result with and without the proxy, as the examples below do. Add `-v` to see the connection curl makes.
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877)
+- [Proxies documentation](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877)
+- [How to use cURL with proxy](https://oxylabs.io/blog/curl-with-proxy?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877) — the full write-up of this tutorial
+- [All proxy integrations](https://github.com/oxylabs/proxy-integrations) — the same guide for wget, Python, Node.js, Java and more
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=curl-with-proxy&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
